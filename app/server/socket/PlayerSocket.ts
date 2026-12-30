@@ -1,5 +1,5 @@
 import {Server} from "socket.io"
-import {addPlayer, getWorld, startGame, throwItem} from "../game"
+import {addPlayer, GameEvent, getWorld, startGame, throwItem} from "../game"
 import {Server as HttpServer} from "http"
 
 import {COOKIE_PLAYER_ID, VERSION} from "../constants"
@@ -42,7 +42,7 @@ export const startSocketServer = (server: HttpServer, codeNum: number) => {
 			return
 		}
 		console.log(uuid)
-		const player = addPlayer(uuid, client.id)
+		const player = addPlayer(uuid, client.id, Date.now())
 		if (!player) {
 			console.log("Error: Can't add player")
 			client.emit("nope")
@@ -87,23 +87,23 @@ export const startSocketServer = (server: HttpServer, codeNum: number) => {
 			console.log("User disconnected", uuid)
 			const player = getPlayerRepository().getById(uuid)
 			if (player) {
-				player.disconnect()
+				player.disconnect(Date.now())
 			}
 		})
 
-		startGame(emitProjectiles)
+		startGame(emitTick)
 	})
 }
 
-export const broadcastPlayerAdd = (player: Player) => {
-	io?.emit("playerAdd", player.toModel())
+const broadcastPlayerAdd = (player: Player) => {
+	io.emit("playerAdd", player.toModel())
 }
 
-export const broadcastPlayerRemove = (player: Player) => {
-	io?.emit("playerRemove", player.id)
+const broadcastPlayerRemove = (player: Player) => {
+	io.emit("playerRemove", player.id)
 }
 
-const onAction = (uuid: string) => throwItem(uuid)
+const onAction = (uuid: string) => throwItem(uuid, Date.now())
 
 const onMovement = (uuid: string, direction: string, button_down: boolean) => {
 	const player = getPlayerRepository().getById(uuid)
@@ -144,7 +144,18 @@ const onItemSelection = (uuid: string, index: number, button_down: boolean) => {
 // TODO: Improve ugly fix
 const toModel = (projectile: Projectile) => projectile instanceof Bomb ? projectile.toModel(projectile.getExplosion()) : projectile.toModel()
 
-const emitProjectiles = () => {
+const emitTick = (events: GameEvent[]) => {
+	for (const event of events) {
+		switch (event.type) {
+		case "playerAdd":
+			broadcastPlayerAdd(event.player)
+			break
+		case "playerRemove":
+			broadcastPlayerRemove(event.player)
+			break
+		}
+	}
+
 	// Emit players
 	const players = getPlayerRepository().list().map(p => p.toUpdateModel()) ?? []
 	if (players.length > 0) {

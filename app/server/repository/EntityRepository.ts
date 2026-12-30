@@ -13,20 +13,20 @@ export default class EntityRepository {
 
 	public exclude = (entity: Projectile) => this.entities.filter(e => !e.equals(entity))
 
-	public shootArrow = (player: Player) => {
-		this.entities.push(new Arrow(player))
+	public shootArrow = (player: Player, now: number) => {
+		this.entities.push(new Arrow(player, now))
 	}
 
-	public throwBoomerang = (player: Player) => {
-		this.entities.push(new Boomerang(player))
+	public throwBoomerang = (player: Player, now: number) => {
+		this.entities.push(new Boomerang(player, now))
 	}
 
-	public throwFireball = (player: Player) => {
-		this.entities.push(new Fireball(player))
+	public throwFireball = (player: Player, now: number) => {
+		this.entities.push(new Fireball(player, now))
 	}
 
-	public placeBomb = (player: Player) => {
-		this.entities.push(new Bomb(player))
+	public placeBomb = (player: Player, now: number) => {
+		this.entities.push(new Bomb(player, now))
 	}
 
 	public remove = (entity: Projectile) => {

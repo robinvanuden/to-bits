@@ -7,7 +7,6 @@ import {DamageCause} from "../../../shared/model/DamageModel"
 import Entity from "../Entity"
 import HitBox from "./HitBox"
 import Damage, {DamageContext, damageToModel} from "./Damage"
-import {getNow} from "../../game"
 
 const PLAYER_TIMEOUT = 10_000
 
@@ -53,7 +52,6 @@ export default class Player extends Entity {
 
 	public look: Direction
 	public _move: Direction
-	public _moveTime: number
 
 	get move() {
 		return this._move
@@ -90,19 +88,15 @@ export default class Player extends Entity {
 			r: true
 		}
 		this._move = {u: false, d: false, l: false, r: false}
-		this._moveTime = getNow()
 		this.interact = false
 		this.power_ups = []
 	}
 
 	public setMove(direction: Direction) {
 		this._move = direction
-		this._moveTime = getNow()
 	}
 
 	isAlive = (): boolean => this.timeDied < 0
-
-	hasMoved = (): boolean => this._moveTime + 1000 > getNow()
 
 	hasPowerUps = (): boolean => this.power_ups.length > 0
 
@@ -158,8 +152,8 @@ export default class Player extends Entity {
 		this.y = spawn.y
 	}
 
-	private kill = () => {
-		this.timeDied = this.getNow()
+	private kill = (now: number) => {
+		this.timeDied = now
 		this.healthPoints = 0
 		this.vx = 0
 		this.vy = 0
@@ -175,12 +169,12 @@ export default class Player extends Entity {
 		if (this.healthPoints >= this.healthPointsMax) this.healthPoints = this.healthPointsMax
 	}
 
-	damage = (value: number, cause: DamageCause, context: DamageContext = {
+	damage = (value: number, cause: DamageCause, now: number, context: DamageContext = {
 		player: undefined,
 		projectile: undefined,
 		tile: undefined
 	}) => {
-		if (this.damageTaken && (this.damageTaken.timestamp + 500) > this.getNow()) {
+		if (this.damageTaken && (this.damageTaken.timestamp + 500) > now) {
 			return
 		}
 		this.damageTaken = {
@@ -189,35 +183,35 @@ export default class Player extends Entity {
 			player: context.player,
 			projectile: context.projectile,
 			tile: context.tile,
-			timestamp: this.getNow()
+			timestamp: now
 		}
 		this.healthPoints -= Math.max(value, 0)
-		if (this.healthPoints <= 0) this.kill()
+		if (this.healthPoints <= 0) this.kill(now)
 	}
 
-	damageFall = (vy: number) => {
+	damageFall = (vy: number, now: number) => {
 		const part = -7 + vy
 		const damage = Math.ceil(part / this.healthPointsMax * 100)
 		if (damage <= 0) {
 			return
 		}
-		this.damage(damage, DamageCause.FALL)
+		this.damage(damage, DamageCause.FALL, now)
 	}
 
 	damaged = () => this.damageTaken
 
-	hits = (player: Player) => {
-		if (this.isSwung() && player.isAlive() && player.collidesWith(this.hit_box())) {
+	hits = (player: Player, now: number) => {
+		if (this.isSwung(now) && player.isAlive() && player.collidesWith(this.hit_box())) {
 			this.hitTime = 0
 			const power = this.getSelectedPowerUp()
 			if (!power) {
-				player.damage(this.hitPoints, DamageCause.PLAYER, {player: this})
+				player.damage(this.hitPoints, DamageCause.PLAYER, now, {player: this})
 				return
 			}
 			switch (power.type) {
 			case PowerType.SWORD:
 				this.usePowerUp(power)
-				player.damage(this.hitPoints * 1.5, DamageCause.PLAYER, {player: this})
+				player.damage(this.hitPoints * 1.5, DamageCause.PLAYER, now, {player: this})
 				break
 			}
 		}
@@ -231,9 +225,9 @@ export default class Player extends Entity {
 		return new HitBox(x, y, width, height)
 	}
 
-	isSwung = () => this.getNow() - 150 < this.hitTime
+	isSwung = (now: number) => now - 150 < this.hitTime
 
-	doSwing = () => this.hitTime = this.getNow()
+	doSwing = (now: number) => this.hitTime = now
 
 	isWalkingOn = (tile: MapTile): boolean =>
 		this.isWithinX(tile) &&
@@ -242,7 +236,7 @@ export default class Player extends Entity {
 
 	isTouching = (tile: MapTile) => tile.power_up && this.collidesWith(tile)
 
-	isRespawnAble = () => this.timeDied >= 0 && this.timeDisconnected < 0 && this.isBeforeNow(this.timeDied + 5000)
+	isRespawnAble = (now: number) => this.timeDied >= 0 && this.timeDisconnected < 0 && this.timeDied + 5000 < now
 
 	toModel = (): PlayerModel => ({
 		i: this.socket_id,
@@ -283,9 +277,9 @@ export default class Player extends Entity {
 
 	isConnected = () => this.timeDisconnected < 0
 
-	isTimedOut = () => this.timeDisconnected >= 0 && this.isNowOrBefore(this.timeDisconnected + PLAYER_TIMEOUT)
+	isTimedOut = (now: number) => this.timeDisconnected >= 0 && this.timeDisconnected + PLAYER_TIMEOUT <= now
 
-	isDangling = () => this.timeDisconnected >= 0 && this.isAfterNow(this.timeDisconnected + PLAYER_TIMEOUT)
+	isDangling = (now: number) => this.timeDisconnected >= 0 && this.timeDisconnected + PLAYER_TIMEOUT > now
 
 	reconnect = (socket_id: string) => {
 		console.log("Reconnected", socket_id)
@@ -294,9 +288,9 @@ export default class Player extends Entity {
 		this.setMove({u: false, d: false, l: false, r: false})
 	}
 
-	disconnect = () => {
+	disconnect = (now: number) => {
 		this.socket_id = ""
-		this.timeDisconnected = this.getNow()
+		this.timeDisconnected = now
 		this.setMove({u: false, d: false, l: false, r: false})
 	}
 }

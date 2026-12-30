@@ -15,28 +15,28 @@ export default class Boomerang extends ItemProjectile {
 
 	timeReturn: number = 350
 
-	constructor(player: Player) {
-		super(player, BOOMERANG_SIZE, BOOMERANG_SIZE, BOOMERANG_GRAVITY, BOOMERANG_DAMAGE, BOOMERANG_SPEED * .5)
+	constructor(player: Player, now: number) {
+		super(player, BOOMERANG_SIZE, BOOMERANG_SIZE, BOOMERANG_GRAVITY, BOOMERANG_DAMAGE, BOOMERANG_SPEED * .5, now)
 	}
 
-	public shouldReturn = () => this.hasLifetime(this.timeReturn)
+	public shouldReturn = (now: number) => this.hasLifetime(this.timeReturn, now)
 
-	public retrieve = () => {
-		this.timeReturn = this.getNow() - this.timeSpawned
+	public retrieve = (now: number) => {
+		this.timeReturn = now - this.timeSpawned
 	}
 
-	public loopGravity = (delta: number) => {
-		if (this.shouldReturn()) {
+	public loopGravity = (delta: number, now: number) => {
+		if (this.shouldReturn(now)) {
 			this.x += this.dx * this.speed
 			this.y += this.dy * this.speed
 		} else {
-			super.loopGravity(delta)
+			super.loopGravity(delta, now)
 		}
 	}
 
-	public loopPlayer(player: Player): void {
-		super.loopPlayer(player)
-		if (this.hasLifetime(this.timeReturn) && this.isOwner(player)) {
+	public loopPlayer(player: Player, now: number): void {
+		super.loopPlayer(player, now)
+		if (this.shouldReturn(now) && this.isOwner(player)) {
 			const dx = player.x - this.x
 			const dy = player.y - this.y
 
@@ -52,7 +52,7 @@ export default class Boomerang extends ItemProjectile {
 			return
 		}
 		if (!this.isOwner(player) && this.collidesWith(player)) {
-			player.damage(this.damage, DamageCause.ITEM, {projectile: this})
+			player.damage(this.damage, DamageCause.ITEM, now, {projectile: this})
 			this.remove()
 			return
 		}

@@ -10,12 +10,15 @@ import Arrow from "./entities/projectile/Arrow"
 import Boomerang from "./entities/projectile/Boomerang"
 import Fireball from "./entities/projectile/Fireball"
 import Player from "./entities/entity/Player"
-import {broadcastPlayerAdd, broadcastPlayerRemove} from "./socket/PlayerSocket"
 
-export const getNow = () => Date.now()
+// What happened during a tick that the clients need to know about
+export interface GameEvent {
+	type: "playerAdd" | "playerRemove"
+	player: Player
+}
 
 let running = false
-let updated = getNow()
+let updated = 0
 let seed: string = v4()
 
 const uuid_seed = () => seed
@@ -25,12 +28,12 @@ const generateSeed = () => {
 	console.log("Seed generated: ", uuid_seed())
 }
 
-export const generate_uuid = () => v5(getNow().toString(), uuid_seed())
+export const generate_uuid = () => v5(Date.now().toString(), uuid_seed())
 
 export const getWorld = (): WorldLoader => useWorld()
 
-export const addPlayer = (uuid: string, socket_id: string): Player | null => {
-	const continue_player = getPlayerRepository().getConnected(uuid)
+export const addPlayer = (uuid: string, socket_id: string, now: number): Player | null => {
+	const continue_player = getPlayerRepository().getConnected(uuid, now)
 	if (continue_player) {
 		// Reconnect
 		console.log("User reconnected", socket_id, uuid)
@@ -50,7 +53,8 @@ export const addPlayer = (uuid: string, socket_id: string): Player | null => {
 	return null
 }
 
-const updateTerrain = (delta: number) => {
+const updateTerrain = (now: number, delta: number): GameEvent[] => {
+	const events: GameEvent[] = []
 	const dangers = getWorld().danger()?.tiles() || []
 	const solids = getWorld().solids()?.tiles() || []
 	const semi_solids = getWorld().semiSolids()?.tiles() || []
@@ -60,22 +64,22 @@ const updateTerrain = (delta: number) => {
 
 	for (const entity of getEntityRepository().list()) {
 		// Projectile loop
-		if (entity.isOverdue() || getWorld().isEntityInVoid(entity)) {
+		if (entity.isOverdue(now) || getWorld().isEntityInVoid(entity)) {
 			getEntityRepository().remove(entity)
 		} else {
-			entity.loopGravity(delta)
+			entity.loopGravity(delta, now)
 
-			entity.loop()
+			entity.loop(now)
 
 			for (const entity2 of getEntityRepository().exclude(entity)) {
 				if (entity instanceof Bomb && entity2 instanceof Bomb) {
 					if (entity.isInOtherExplosion(entity2)) {
-						entity.explode()
+						entity.explode(now)
 					}
 				}
 				if (entity.collidesWith(entity2)) {
 					if (entity instanceof Bomb && !(entity2 instanceof Bomb)) {
-						entity.explode()
+						entity.explode(now)
 						entity2.remove()
 					} else if (entity instanceof Fireball) {
 						if (!(entity2 instanceof Bomb)) {
@@ -105,7 +109,7 @@ const updateTerrain = (delta: number) => {
 				}
 			} else if (entity instanceof Boomerang) {
 				if (solid && entity.collidesWith(solid)) {
-					entity.retrieve()
+					entity.retrieve(now)
 				}
 			}
 		}
@@ -114,7 +118,7 @@ const updateTerrain = (delta: number) => {
 	for (const player of getPlayerRepository().alive()) {
 		// Player loop
 		if (getWorld().isPlayerInVoid(player)) {
-			player.damage(100, DamageCause.FALL)
+			player.damage(100, DamageCause.FALL, now)
 		} else {
 			if (player.move.l && !player.look.l) {
 				player.look.l = true
@@ -143,12 +147,12 @@ const updateTerrain = (delta: number) => {
 
 			const solid = solids.find(t => player.collidesWith(t))
 			if (solid && player.vy > 0 && player.isWalkingOn(solid)) {
-				player.damageFall(player.vy)
+				player.damageFall(player.vy, now)
 				player.y = solid.y - player.height
 				player.vy = 0
 				player.grounded = true
 			} else if (solid && player.vy > 0) {
-				player.damageFall(player.vy)
+				player.damageFall(player.vy, now)
 				player.y = solid.y - player.height
 				player.vy = 0
 				player.grounded = true
@@ -164,7 +168,7 @@ const updateTerrain = (delta: number) => {
 
 			const semi_solid = semi_solids.find(t => player.isWalkingOn(t))
 			if (!player.move.d && semi_solid && player.vy > 0) {
-				player.damageFall(player.vy)
+				player.damageFall(player.vy, now)
 				// If y-velocity is higher than 0 (falling)
 				player.y = semi_solid.y - player.height
 				player.vy = 0
@@ -172,11 +176,11 @@ const updateTerrain = (delta: number) => {
 			}
 
 			for (const other of getPlayerRepository().othersAlive(player)) {
-				player.hits(other)
+				player.hits(other, now)
 			}
 
 			for (const entity of getEntityRepository().list()) {
-				entity.loopPlayer(player)
+				entity.loopPlayer(player, now)
 			}
 
 			for (const power_tile of power_up_spawns) {
@@ -186,7 +190,7 @@ const updateTerrain = (delta: number) => {
 			}
 			const danger = dangers.find(t => player.collidesWith(t))
 			if (danger) {
-				player.damage(danger.damage, DamageCause.BLOCK, {tile: danger})
+				player.damage(danger.damage, DamageCause.BLOCK, now, {tile: danger})
 			}
 			const teleport = teleports.find(t => player.collidesWith(t))
 			if (teleport && player.interact) {
@@ -198,52 +202,58 @@ const updateTerrain = (delta: number) => {
 			}
 		}
 		if (!player.isAlive()) {
-			broadcastPlayerAdd(player)
+			events.push({type: "playerAdd", player})
 		}
 	}
+	return events
 }
 
-const checkDisconnectedPlayers = () => {
-	for (const player of getPlayerRepository().disconnected()) {
+const checkDisconnectedPlayers = (now: number): GameEvent[] => {
+	const events: GameEvent[] = []
+	for (const player of getPlayerRepository().disconnected(now)) {
 		console.log("Remove player:", player.id)
-		broadcastPlayerRemove(player)
 		getPlayerRepository().remove(player)
+		events.push({type: "playerRemove", player})
 	}
+	return events
 }
 
-const checkRespawnPlayers = () => {
-	for (const player of getPlayerRepository().respawns()) {
+const checkRespawnPlayers = (now: number): GameEvent[] => {
+	const events: GameEvent[] = []
+	for (const player of getPlayerRepository().respawns(now)) {
 		console.log("Respawn player:", player.id)
 		const spawn = getWorld().pickRandomSpawnPoint()
 		if (spawn) {
 			player.respawn(spawn)
-			broadcastPlayerAdd(player)
+			events.push({type: "playerAdd", player})
 		}
 	}
+	return events
 }
 
-const tick = (delta: number) => {
-	updateTerrain(delta)
-	checkRespawnPlayers()
-	checkDisconnectedPlayers()
-}
+export const tick = (now: number, delta: number): GameEvent[] => [
+	...updateTerrain(now, delta),
+	...checkRespawnPlayers(now),
+	...checkDisconnectedPlayers(now)
+]
 
-const loop = (run: () => void) => {
-	const now = getNow()
-	tick(now - updated)
-	run()
+type TickListener = (events: GameEvent[]) => void
+
+const loop = (onTick: TickListener) => {
+	const now = Date.now()
+	onTick(tick(now, now - updated))
 	updated = now
 	if (!getPlayerRepository().filled()) stopGame()
-	if (running) setTimeout(() => loop(run), TICK_SPEED)
+	if (running) setTimeout(() => loop(onTick), TICK_SPEED)
 }
 
-export const startGame = (run: () => void) => {
+export const startGame = (onTick: TickListener) => {
 	if (!running) {
 		generateSeed()
 		running = true
 		console.log("Started game loop")
-		updated = getNow()
-		loop(run)
+		updated = Date.now()
+		loop(onTick)
 	}
 }
 
@@ -253,35 +263,35 @@ const stopGame = () => {
 	getWorld().clearPowerUps()
 	generateSeed()
 }
-export const throwItem = (uuid: string) => {
+export const throwItem = (uuid: string, now: number) => {
 	const player = getPlayerRepository().getById(uuid)
 	if (!player || !player.isAlive()) {
 		return
 	}
 	const powerUp = player.getSelectedPowerUp()
 	if (!powerUp) {
-		player.doSwing()
+		player.doSwing(now)
 		return
 	}
 	switch (powerUp.type) {
 	case PowerType.ARROW:
 		player.usePowerUp(powerUp)
-		getEntityRepository().shootArrow(player)
+		getEntityRepository().shootArrow(player, now)
 		break
 	case PowerType.BOMB:
 		player.usePowerUp(powerUp)
-		getEntityRepository().placeBomb(player)
+		getEntityRepository().placeBomb(player, now)
 		break
 	case PowerType.BOOMERANG:
 		player.usePowerUp(powerUp)
-		getEntityRepository().throwBoomerang(player)
+		getEntityRepository().throwBoomerang(player, now)
 		break
 	case PowerType.FIREBALL:
 		player.usePowerUp(powerUp)
-		getEntityRepository().throwFireball(player)
+		getEntityRepository().throwFireball(player, now)
 		break
 	case PowerType.SWORD:
-		player.doSwing()
+		player.doSwing(now)
 		break
 	}
 }

@@ -78,17 +78,15 @@ export default class PlayerRepository {
 
 	list = () => this.players
 
-	listActive = () => this.players.filter(p => p.hasMoved())
-
 	filled = () => this.players.length > 0
 
 	alive = () => this.players.filter(p => p.isAlive())
 
 	dead = () => this.players.filter(p => !p.isAlive())
 
-	disconnected = () => this.players.filter(p => p.isTimedOut())
+	disconnected = (now: number) => this.players.filter(p => p.isTimedOut(now))
 
-	respawns = () => this.players.filter(p => p.isRespawnAble())
+	respawns = (now: number) => this.players.filter(p => p.isRespawnAble(now))
 
 	create = (spawn: MapTile, id: string, socket: string) => {
 		const player = new Player(id, socket, this.randomName(), this.randomColor(), this.randomMask(), spawn)
@@ -100,7 +98,7 @@ export default class PlayerRepository {
 
 	getById = (id: string) => this.players.find(p => p.id === id) ?? null
 
-	getConnected = (id: string) => this.players.find(player => player.id === id && player.isDangling()) ?? null
+	getConnected = (id: string, now: number) => this.players.find(player => player.id === id && player.isDangling(now)) ?? null
 
 	othersAlive = (player: Player) => this.players.filter(p => p.id !== player.id && player.isAlive())
 }
