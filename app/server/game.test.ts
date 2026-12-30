@@ -47,7 +47,7 @@ it("keeps a player that reconnects in time", () => {
 
 it("explodes a bomb after two seconds and kills the player next to it", () => {
 	const player = join()
-	getEntityRepository().placeBomb(player, 0)
+	getEntityRepository().add(new Bomb(player, 0))
 	const [bomb] = getEntityRepository().list() as Bomb[]
 
 	expect(tick(2000, DELTA)).toEqual([])
@@ -60,8 +60,8 @@ it("explodes a bomb after two seconds and kills the player next to it", () => {
 
 it("sets off a bomb that is within the explosion of another bomb", () => {
 	const player = join()
-	getEntityRepository().placeBomb(player, 0)
-	getEntityRepository().placeBomb(player, 1500)
+	getEntityRepository().add(new Bomb(player, 0))
+	getEntityRepository().add(new Bomb(player, 1500))
 	const [, second] = getEntityRepository().list() as Bomb[]
 
 	tick(2001, DELTA)

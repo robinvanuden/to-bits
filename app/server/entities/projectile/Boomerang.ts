@@ -1,14 +1,18 @@
 import ItemProjectile from "../ItemProjectile"
 import Player from "../entity/Player"
+import MapTile from "../../world/MapTile"
 import {GRAVITY} from "../../constants"
 import {DamageCause} from "../../../shared/model/DamageModel"
+import {ITEMS} from "../../../shared/items"
+import {PowerType} from "../../../shared/model/PowerUpModel"
 
 export const BOOMERANG_SIZE = 8
 export const BOOMERANG_SPEED = 10
 export const BOOMERANG_GRAVITY = GRAVITY * .2
-export const BOOMERANG_DAMAGE = 20
 
 export default class Boomerang extends ItemProjectile {
+
+	readonly type = "BOOMERANG"
 
 	dx: number = 0
 	dy: number = 0
@@ -16,7 +20,7 @@ export default class Boomerang extends ItemProjectile {
 	timeReturn: number = 350
 
 	constructor(player: Player, now: number) {
-		super(player, BOOMERANG_SIZE, BOOMERANG_SIZE, BOOMERANG_GRAVITY, BOOMERANG_DAMAGE, BOOMERANG_SPEED * .5, now)
+		super(player, BOOMERANG_SIZE, BOOMERANG_SIZE, BOOMERANG_GRAVITY, ITEMS[PowerType.BOOMERANG].damage, BOOMERANG_SPEED * .5, now)
 	}
 
 	public shouldReturn = (now: number) => this.hasLifetime(this.timeReturn, now)
@@ -32,6 +36,10 @@ export default class Boomerang extends ItemProjectile {
 		} else {
 			super.loopGravity(delta, now)
 		}
+	}
+
+	public loopTerrain(solid: MapTile | undefined, _semi_solid: MapTile | undefined, now: number) {
+		if (solid) this.retrieve(now)
 	}
 
 	public loopPlayer(player: Player, now: number): void {

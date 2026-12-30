@@ -1,13 +1,10 @@
 import {getPlayerRepository} from "./repository/PlayerRepository"
 import WorldLoader, {useWorld} from "./world/WorldLoader"
 import {getEntityRepository} from "./repository/EntityRepository"
-import {PowerType} from "../shared/model/PowerUpModel"
+import {ITEMS} from "../shared/items"
 import {TICK_SPEED} from "./constants"
 import {DamageCause} from "../shared/model/DamageModel"
-import Bomb from "./entities/entity/Bomb"
-import Arrow from "./entities/projectile/Arrow"
-import Boomerang from "./entities/projectile/Boomerang"
-import Fireball from "./entities/projectile/Fireball"
+import {PROJECTILES} from "./entities/projectiles"
 import Player from "./entities/entity/Player"
 
 // What happened during a tick that the clients need to know about
@@ -61,46 +58,12 @@ const updateTerrain = (now: number, delta: number): GameEvent[] => {
 			entity.loop(now)
 
 			for (const entity2 of getEntityRepository().exclude(entity)) {
-				if (entity instanceof Bomb && entity2 instanceof Bomb) {
-					if (entity.isInOtherExplosion(entity2)) {
-						entity.explode(now)
-					}
-				}
-				if (entity.collidesWith(entity2)) {
-					if (entity instanceof Bomb && !(entity2 instanceof Bomb)) {
-						entity.explode(now)
-						entity2.remove()
-					} else if (entity instanceof Fireball) {
-						if (!(entity2 instanceof Bomb)) {
-							entity2.remove()
-						}
-					}
-				}
+				entity.loopProjectile(entity2, now)
 			}
 
 			const solid = solids.find(t => entity.collidesWith(t))
-			const semi = semi_solids.find(t => entity.collidesWith(t))
-
-			if (entity instanceof Bomb) {
-				if (solid && entity.isWalkingOn(solid) && entity.vy > 0) {
-					entity.y = solid.y - entity.height
-					entity.vx = 0
-					entity.vy = 0
-				}
-				if (semi && entity.isWalkingOn(semi) && entity.vy > 0) {
-					entity.y = semi.y - entity.height
-					entity.vx = 0
-					entity.vy = 0
-				}
-			} else if (entity instanceof Arrow || entity instanceof Fireball) {
-				if (solid && entity.collidesWith(solid)) {
-					entity.remove()
-				}
-			} else if (entity instanceof Boomerang) {
-				if (solid && entity.collidesWith(solid)) {
-					entity.retrieve(now)
-				}
-			}
+			const semi_solid = semi_solids.find(t => entity.collidesWith(t))
+			entity.loopTerrain(solid, semi_solid, now)
 		}
 	}
 
@@ -250,35 +213,18 @@ const stopGame = () => {
 	running = false
 	getWorld().clearPowerUps()
 }
+
 export const throwItem = (uuid: string, now: number) => {
 	const player = getPlayerRepository().getById(uuid)
 	if (!player || !player.isAlive()) {
 		return
 	}
-	const powerUp = player.getSelectedPowerUp()
-	if (!powerUp) {
+	const power_up = player.getSelectedPowerUp()
+	const projectile = power_up && ITEMS[power_up.type].projectile
+	if (!projectile) {
 		player.doSwing(now)
 		return
 	}
-	switch (powerUp.type) {
-	case PowerType.ARROW:
-		player.usePowerUp(powerUp)
-		getEntityRepository().shootArrow(player, now)
-		break
-	case PowerType.BOMB:
-		player.usePowerUp(powerUp)
-		getEntityRepository().placeBomb(player, now)
-		break
-	case PowerType.BOOMERANG:
-		player.usePowerUp(powerUp)
-		getEntityRepository().throwBoomerang(player, now)
-		break
-	case PowerType.FIREBALL:
-		player.usePowerUp(powerUp)
-		getEntityRepository().throwFireball(player, now)
-		break
-	case PowerType.SWORD:
-		player.doSwing(now)
-		break
-	}
+	player.usePowerUp(power_up)
+	getEntityRepository().add(new PROJECTILES[projectile](player, now))
 }

@@ -1,22 +1,26 @@
 import Projectile from "../Projectile"
 import Player from "./Player"
+import MapTile from "../../world/MapTile"
 import {GRAVITY} from "../../constants"
 import {ExplosionModel} from "../../../shared/model/ProjectileModel"
 import Entity from "../Entity"
 import Explosion from "./Explosion"
 import {DamageCause} from "../../../shared/model/DamageModel"
+import {ITEMS} from "../../../shared/items"
+import {PowerType} from "../../../shared/model/PowerUpModel"
 
 export const BOMB_EXPLOSION_SIZE = 48
-export const BOMB_DAMAGE = 100
 export const BOMB_GRAVITY = GRAVITY
 
 export default class Bomb extends Projectile {
+
+	readonly type = "BOMB"
 
 	public timeExploded: number = 0
 	private explosion: Entity | undefined = undefined
 
 	constructor(player: Player, now: number) {
-		super(player, 11, 12, BOMB_GRAVITY, BOMB_DAMAGE, now)
+		super(player, 11, 12, BOMB_GRAVITY, ITEMS[PowerType.BOMB].damage, now)
 
 		this.timeExploded = 2000
 		this.timeRemove = 2500
@@ -59,11 +63,35 @@ export default class Bomb extends Projectile {
 		}
 	}
 
-	public getExplosion = (): ExplosionModel | undefined => (this.explosion ? {
-		x: this.explosion.x,
-		y: this.explosion.y,
-		w: this.explosion.width,
-		h: this.explosion.height
-	} : undefined)
+	public loopProjectile(other: Projectile, now: number) {
+		if (other instanceof Bomb) {
+			if (this.isInOtherExplosion(other)) this.explode(now)
+		} else if (this.collidesWith(other)) {
+			this.explode(now)
+			other.remove()
+		}
+	}
+
+	public loopTerrain(solid: MapTile | undefined, semi_solid: MapTile | undefined, _now: number) {
+		if (solid) this.landOn(solid)
+		if (semi_solid) this.landOn(semi_solid)
+	}
+
+	private landOn(tile: MapTile) {
+		if (this.isWalkingOn(tile) && this.vy > 0) {
+			this.y = tile.y - this.height
+			this.vx = 0
+			this.vy = 0
+		}
+	}
+
+	public getExplosion(): ExplosionModel | undefined {
+		return this.explosion && {
+			x: this.explosion.x,
+			y: this.explosion.y,
+			w: this.explosion.width,
+			h: this.explosion.height
+		}
+	}
 }
 

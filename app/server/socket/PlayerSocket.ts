@@ -3,8 +3,6 @@ import {addPlayer, GameEvent, getWorld, startGame, throwItem} from "../game"
 import {Server as HttpServer} from "http"
 
 import {COOKIE_PLAYER_ID, VERSION} from "../constants"
-import Projectile from "../entities/Projectile"
-import Bomb from "../entities/entity/Bomb"
 import {getPlayerRepository} from "../repository/PlayerRepository"
 import {getEntityRepository} from "../repository/EntityRepository"
 import {Direction} from "../../shared/model/PlayerModel"
@@ -141,9 +139,6 @@ const onItemSelection = (uuid: string, index: number, button_down: boolean) => {
 	player.itemIndex(index)
 }
 
-// TODO: Improve ugly fix
-const toModel = (projectile: Projectile) => projectile instanceof Bomb ? projectile.toModel(projectile.getExplosion()) : projectile.toModel()
-
 const emitTick = (events: GameEvent[]) => {
 	for (const event of events) {
 		switch (event.type) {
@@ -162,7 +157,7 @@ const emitTick = (events: GameEvent[]) => {
 		io.emit("players_update", players)
 	}
 
-	const projectiles = getEntityRepository().list().map(toModel) ?? []
+	const projectiles = getEntityRepository().list().map(e => e.toModel())
 	io.emit("projectiles", projectiles)
 
 	const items = getWorld().items()

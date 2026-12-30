@@ -1,9 +1,11 @@
 import Player from "./entity/Player"
 import MapTile from "../world/MapTile"
-import ProjectileModel, {ExplosionModel} from "../../shared/model/ProjectileModel"
+import ProjectileModel, {ExplosionModel, ProjectileType} from "../../shared/model/ProjectileModel"
 import Entity from "./Entity"
 
 export default abstract class Projectile extends Entity {
+
+	public abstract readonly type: ProjectileType
 
 	protected readonly player: Player
 
@@ -45,6 +47,14 @@ export default abstract class Projectile extends Entity {
 
 	public abstract loopPlayer(player: Player, now: number): void
 
+	// Called for every other projectile in the world, also when they don't touch
+	public loopProjectile(_other: Projectile, _now: number): void {
+	}
+
+	// Called with the tiles it touches
+	public loopTerrain(_solid: MapTile | undefined, _semi_solid: MapTile | undefined, _now: number): void {
+	}
+
 	public loopGravity(delta: number, _now: number) {
 		this.vy += this.gravity * delta
 		this.x += this.vx
@@ -57,18 +67,22 @@ export default abstract class Projectile extends Entity {
 
 	public isOverdue = (now: number) => this.hasLifetime(this.timeRemove, now)
 
-	public toModel = (e: ExplosionModel | undefined = undefined): ProjectileModel => ({
+	public getExplosion(): ExplosionModel | undefined {
+		return undefined
+	}
+
+	public toModel = (): ProjectileModel => ({
 		id: this.id,
 		p: this.player.id,
 		s: this.timeSpawned,
-		t: String(this.constructor.name).toUpperCase(),
+		t: this.type,
 		x: Math.round(this.x),
 		y: Math.round(this.y),
 		w: this.width,
 		h: this.height,
 		vx: this.vx,
 		vy: this.vy,
-		e: e
+		e: this.getExplosion()
 	})
 }
 

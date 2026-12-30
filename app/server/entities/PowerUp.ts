@@ -1,5 +1,6 @@
 import {v4} from "uuid"
 import PowerUpModel, {PowerType} from "../../shared/model/PowerUpModel"
+import {ITEMS} from "../../shared/items"
 
 export default class PowerUp {
 
@@ -7,10 +8,10 @@ export default class PowerUp {
 	private readonly _type: PowerType
 	private _uses: number
 
-	private constructor(type: PowerType, uses = 0) {
+	constructor(type: PowerType) {
 		this._id = v4()
 		this._type = type
-		this._uses = uses
+		this._uses = ITEMS[type].uses
 	}
 
 	get type() {
@@ -34,24 +35,7 @@ export default class PowerUp {
 		return Math.round(Math.random() * (index.length - 1)) as PowerType
 	}
 
-	public static random = () => {
-		const type = PowerUp.randomType()
-		let uses = 1
-		switch (type) {
-		case PowerType.ARROW:
-		case PowerType.FIREBALL:
-			uses = 2
-			break
-		case PowerType.BOOMERANG:
-			uses = 3
-			break
-		case PowerType.BOMB:
-			if (Math.random() * 1_000_000 === 1_000_000)
-				uses = 9
-			break
-		}
-		return new PowerUp(type, uses)
-	}
+	public static random = () => new PowerUp(PowerUp.randomType())
 
 	public toModel = (): PowerUpModel => ({
 		id: this._id,
