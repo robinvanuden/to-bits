@@ -2,7 +2,7 @@ import Data from "../data"
 import Canvas from "../canvas"
 import Images from "../images"
 import Letters from "./letters"
-import {PowerType} from "../model/PowerUpModel"
+import {PowerType} from "../../../shared/model/PowerUpModel"
 
 export default class Hud {
 	canvas: Canvas

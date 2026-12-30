@@ -1,12 +1,12 @@
-import {PowerUpModel} from "./PowerUpModel"
+import PowerUpModel from "./PowerUpModel"
 import TextureModel from "./TextureModel"
 
 export interface TileLayerModel {
 	n: string,
-	ls: MapTileModel[]
+	ls: TileModel[]
 }
 
-export default interface MapTileModel {
+export default interface TileModel {
 	x: number
 	y: number
 	w: number

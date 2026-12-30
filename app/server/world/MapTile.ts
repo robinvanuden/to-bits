@@ -1,5 +1,5 @@
 import {TiledTile} from "../types/TiledTileSet"
-import MapTileModel from "../types/model/MapTileModel"
+import TileModel from "../../shared/model/TileModel"
 import PowerUp from "../entities/PowerUp"
 import Entity from "../entities/Entity"
 import path from "path"
@@ -55,7 +55,7 @@ export default class MapTile extends Entity {
 
 	private generateTextureUrl = () => "/texture/set/" + path.basename(this._source)
 
-	public toModel = (): MapTileModel => ({
+	public toModel = (): TileModel => ({
 		x: Math.round(this.x),
 		y: Math.round(this.y),
 		w: this.width,

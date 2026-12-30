@@ -1,12 +1,7 @@
 import MapTile from "../../world/MapTile"
 import Player from "./Player"
-import ProjectileModel from "../../types/model/ProjectileModel"
-import MapTileModel from "../../types/model/MapTileModel"
 import Projectile from "../Projectile"
-
-
-export enum DamageCause {NONE, FALL, PLAYER, ITEM, BLOCK}
-
+import DamageModel, {DamageCause} from "../../../shared/model/DamageModel"
 
 export default interface Damage {
 	value: number
@@ -21,15 +16,6 @@ export interface DamageContext {
 	player?: Player
 	projectile?: Projectile
 	tile?: MapTile
-}
-
-export interface DamageModel {
-	val: number
-	cau: DamageCause
-	ply: string
-	ent: ProjectileModel | undefined
-	tle: MapTileModel | undefined
-	tme: number
 }
 
 export const damageToModel = (damage: Damage | undefined): DamageModel | undefined => {

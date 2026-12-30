@@ -1,7 +1,7 @@
 import ItemProjectile from "../ItemProjectile"
 import Player from "../entity/Player"
 import {GRAVITY} from "../../constants"
-import {DamageCause} from "../entity/Damage"
+import {DamageCause} from "../../../shared/model/DamageModel"
 
 export const FIREBALL_SIZE = 14
 export const FIREBALL_SPEED = 7.5

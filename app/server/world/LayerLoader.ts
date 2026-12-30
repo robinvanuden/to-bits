@@ -1,7 +1,7 @@
 import MapTile from "./MapTile"
 import TiledWorld, {TiledWorldLayer} from "../types/TiledWorld"
 import TileSetLoader from "./TileSetLoader"
-import {TileLayerModel} from "../types/model/MapTileModel"
+import {TileLayerModel} from "../../shared/model/TileModel"
 
 export default class LayerLoader {
 

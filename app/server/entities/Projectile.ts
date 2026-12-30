@@ -1,7 +1,6 @@
 import Player from "./entity/Player"
 import MapTile from "../world/MapTile"
-import ProjectileModel from "../types/model/ProjectileModel"
-import {ExplosionModel} from "../../public/js/model/EntityModel"
+import ProjectileModel, {ExplosionModel} from "../../shared/model/ProjectileModel"
 import Entity from "./Entity"
 
 export default abstract class Projectile extends Entity {

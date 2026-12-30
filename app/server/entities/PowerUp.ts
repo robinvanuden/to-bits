@@ -1,7 +1,5 @@
 import {v4} from "uuid"
-import {PowerUpModel} from "../types/model/PowerUpModel"
-
-export enum PowerType {ARROW, BOOMERANG, BOMB, FIREBALL, SWORD, HEALTH}
+import PowerUpModel, {PowerType} from "../../shared/model/PowerUpModel"
 
 export default class PowerUp {
 

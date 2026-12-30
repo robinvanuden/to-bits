@@ -1,10 +1,10 @@
-import {io} from "socket.io-client"
+import {io, Socket} from "socket.io-client"
 import Map from "./map"
 import Images from "./images"
 import Data from "./data"
 import Hud from "./hud/hud"
 import Canvas from "./canvas"
-import {TileLayerModel} from "./model/TileModel"
+import {ClientToServerEvents, ServerToClientEvents} from "../../shared/events"
 
 (() => {
 
@@ -19,7 +19,7 @@ import {TileLayerModel} from "./model/TileModel"
 	const origin = new URL(host)
 	origin.protocol = secure ? "wss:" : "ws:"
 
-	const socket = io({
+	const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io({
 		host: origin.host,
 		hostname: origin.hostname,
 		port: origin.port,
@@ -71,11 +71,11 @@ import {TileLayerModel} from "./model/TileModel"
 
 	socket.on("nope", () => hud.setNope(true))
 
-	socket.on("map_layer", (map_data: TileLayerModel) => {
+	socket.on("map_layer", map_data => {
 		data.setMapLayer(map_data)
 	})
 
-	socket.on("textures", async (textures: string[]) => {
+	socket.on("textures", async textures => {
 		for (const texture of textures) {
 			await images.addImage(texture)
 		}
@@ -141,19 +141,9 @@ import {TileLayerModel} from "./model/TileModel"
 		}
 	}
 
-	const onMouseRelease = () => {
-		const you = map.you()
-		if (!you) {
-			return
-		}
-		socket.emit("radius")
-	}
-
-
 	document.addEventListener("contextmenu", e => e.preventDefault())
 	window.addEventListener("keydown", events => keyEvent(events, true))
 	window.addEventListener("keyup", events => keyEvent(events, false))
-	window.addEventListener("mouseup", onMouseRelease)
 
 	updateFavicon()
 

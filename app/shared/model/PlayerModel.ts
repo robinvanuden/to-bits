@@ -1,5 +1,5 @@
-import {PowerUpModel} from "./PowerUpModel"
-import {DamageModel} from "../../entities/entity/Damage"
+import PowerUpModel from "./PowerUpModel"
+import DamageModel from "./DamageModel"
 
 export interface Direction {
   u: boolean // up

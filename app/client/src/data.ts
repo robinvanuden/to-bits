@@ -1,6 +1,6 @@
-import {TileLayerModel} from "./model/TileModel"
-import PlayerModel, {PlayerUpdateModel} from "./model/PlayerModel"
-import EntityModel from "./model/EntityModel"
+import {TileLayerModel} from "../../shared/model/TileModel"
+import PlayerModel, {PlayerUpdateModel} from "../../shared/model/PlayerModel"
+import ProjectileModel from "../../shared/model/ProjectileModel"
 
 export default class Data {
 
@@ -8,7 +8,7 @@ export default class Data {
 	private VERSION: string = ""
 	private _map: TileLayerModel[] = []
 	private _players: PlayerModel[] = []
-	private _projectiles: EntityModel[] = []
+	private _projectiles: ProjectileModel[] = []
 
 	setID = (id: string) => this.ID = id
 
@@ -63,7 +63,7 @@ export default class Data {
 
 	players = () => this._players
 
-	setProjectiles = (projectiles: EntityModel[]) => this._projectiles = projectiles
+	setProjectiles = (projectiles: ProjectileModel[]) => this._projectiles = projectiles
 
 	entities = () => this._projectiles
 }

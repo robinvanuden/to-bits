@@ -1,7 +1,7 @@
 import ItemProjectile from "../ItemProjectile"
 import Player from "../entity/Player"
 import {GRAVITY} from "../../constants"
-import {DamageCause} from "../entity/Damage"
+import {DamageCause} from "../../../shared/model/DamageModel"
 
 export const BOOMERANG_SIZE = 8
 export const BOOMERANG_SPEED = 10

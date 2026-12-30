@@ -1,10 +1,10 @@
 import Projectile from "../Projectile"
 import Player from "./Player"
 import {GRAVITY} from "../../constants"
-import {ExplosionModel} from "../../types/model/ProjectileModel"
+import {ExplosionModel} from "../../../shared/model/ProjectileModel"
 import Entity from "../Entity"
 import Explosion from "./Explosion"
-import {DamageCause} from "./Damage"
+import {DamageCause} from "../../../shared/model/DamageModel"
 
 export const BOMB_EXPLOSION_SIZE = 48
 export const BOMB_DAMAGE = 100

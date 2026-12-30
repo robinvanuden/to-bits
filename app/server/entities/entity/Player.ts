@@ -1,10 +1,12 @@
-import PowerUp, {PowerType} from "../PowerUp"
+import PowerUp from "../PowerUp"
 import MapTile from "../../world/MapTile"
 import {GRAVITY} from "../../constants"
-import PlayerModel, {Direction, PlayerUpdateModel} from "../../types/model/PlayerModel"
+import PlayerModel, {Direction, PlayerUpdateModel} from "../../../shared/model/PlayerModel"
+import {PowerType} from "../../../shared/model/PowerUpModel"
+import {DamageCause} from "../../../shared/model/DamageModel"
 import Entity from "../Entity"
 import HitBox from "./HitBox"
-import Damage, {DamageCause, DamageContext, damageToModel} from "./Damage"
+import Damage, {DamageContext, damageToModel} from "./Damage"
 import {getNow} from "../../game"
 
 const PLAYER_TIMEOUT = 10_000

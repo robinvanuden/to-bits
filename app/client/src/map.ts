@@ -1,7 +1,7 @@
 import Images from "./images"
 import Data from "./data"
 import Canvas from "./canvas"
-import {PowerType} from "./model/PowerUpModel"
+import {PowerType} from "../../shared/model/PowerUpModel"
 
 export default class Map {
 

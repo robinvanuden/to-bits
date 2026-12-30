@@ -1,20 +1,20 @@
 import {Server} from "socket.io"
 import {addPlayer, getWorld, startGame, throwItem} from "../game"
-// @ts-expect-error: Unknown type
-import {Server as ModServer} from "module:tls"
+import {Server as HttpServer} from "http"
 
 import {COOKIE_PLAYER_ID, VERSION} from "../constants"
 import Projectile from "../entities/Projectile"
 import Bomb from "../entities/entity/Bomb"
 import {getPlayerRepository} from "../repository/PlayerRepository"
 import {getEntityRepository} from "../repository/EntityRepository"
-import {Direction} from "../types/model/PlayerModel"
+import {Direction} from "../../shared/model/PlayerModel"
+import {ClientToServerEvents, ServerToClientEvents} from "../../shared/events"
 import Player from "../entities/entity/Player"
 
 let code: number
-let io: Server
+let io: Server<ClientToServerEvents, ServerToClientEvents>
 
-export const startSocketServer = (server: ModServer<unknown, unknown>, codeNum: number) => {
+export const startSocketServer = (server: HttpServer, codeNum: number) => {
 	code = codeNum
 	io = new Server(server, {
 		allowUpgrades: true,
@@ -30,14 +30,14 @@ export const startSocketServer = (server: ModServer<unknown, unknown>, codeNum: 
 		console.log(cookieRaw)
 		if (!cookieRaw) {
 			console.log("Error: Can't add player without cookie")
-			client.emit("nope", true)
+			client.emit("nope")
 			client.disconnect()
 			return
 		}
 		const uuid = cookieRaw?.split(";")?.find(c => c.trim().startsWith(COOKIE_PLAYER_ID))?.trim()?.replace(COOKIE_PLAYER_ID + "=", "")
 		if (!uuid || uuid.length === 0) {
 			console.log("Error: Can't add player without UUID")
-			client.emit("nope", true)
+			client.emit("nope")
 			client.disconnect()
 			return
 		}
@@ -45,7 +45,7 @@ export const startSocketServer = (server: ModServer<unknown, unknown>, codeNum: 
 		const player = addPlayer(uuid, client.id)
 		if (!player) {
 			console.log("Error: Can't add player")
-			client.emit("nope", true)
+			client.emit("nope")
 			client.disconnect()
 			return
 		}
@@ -154,5 +154,6 @@ const emitProjectiles = () => {
 	const projectiles = getEntityRepository().list().map(toModel) ?? []
 	io.emit("projectiles", projectiles)
 
-	io.emit("map_layer", getWorld()?.items()?.toModel())
+	const items = getWorld().items()
+	if (items) io.emit("map_layer", items.toModel())
 }

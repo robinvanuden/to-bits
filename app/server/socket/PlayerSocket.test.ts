@@ -4,10 +4,11 @@ import {afterEach, expect, it, vi} from "vitest"
 import {io, Socket} from "socket.io-client"
 import {startSocketServer} from "./PlayerSocket"
 import {COOKIE_PLAYER_ID} from "../constants"
+import {ClientToServerEvents, ServerToClientEvents} from "../../shared/events"
 import {getPlayerRepository} from "../repository/PlayerRepository"
 
 const server = createServer()
-const clients: Socket[] = []
+const clients: Socket<ServerToClientEvents, ClientToServerEvents>[] = []
 
 afterEach(() => {
 	vi.restoreAllMocks()
@@ -17,7 +18,7 @@ afterEach(() => {
 
 const join = (id: string) => {
 	const {port} = server.address() as AddressInfo
-	const client = io(`http://localhost:${port}`, {
+	const client: Socket<ServerToClientEvents, ClientToServerEvents> = io(`http://localhost:${port}`, {
 		transports: ["websocket"],
 		forceNew: true,
 		reconnection: false,

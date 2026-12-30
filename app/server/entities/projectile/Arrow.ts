@@ -1,7 +1,7 @@
 import ItemProjectile from "../ItemProjectile"
 import Player from "../entity/Player"
 import {GRAVITY} from "../../constants"
-import {DamageCause} from "../entity/Damage"
+import {DamageCause} from "../../../shared/model/DamageModel"
 
 export const ARROW_WIDTH = 14
 export const ARROW_HEIGHT = 5
