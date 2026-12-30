@@ -33,6 +33,10 @@ More ways to get to someone, or away from them.
 More to pick up, and more to be afraid of.
 
 - Shield, to block a hit
+- Hammer, to bash things
+- Laser sword, to slash things
+- Magic wand, to zap things
+- Mjolnir (lightning hammer), to smash things with lightning effects
 - Crossbow
 - Lance
 - Flail, which swings around you
@@ -55,7 +59,7 @@ Something to win.
 - Teams: pirates vs knights
 - Crown mode: whoever wears the crown earns points, and everyone else wants it
 
-## 1.0: The lobby update
+## 0.13: The lobby update
 
 Play with who you want, where you want.
 
@@ -69,5 +73,3 @@ Play with who you want, where you want.
 - Playing with a controller
 
 ## Dropped
-
-The hammer, lightsaber, magic wand and Mjolnir were planned for 0.6, but didn't make it.
