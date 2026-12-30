@@ -1,5 +1,4 @@
 import {getPlayerRepository} from "./repository/PlayerRepository"
-import {v4, v5} from "uuid"
 import WorldLoader, {useWorld} from "./world/WorldLoader"
 import {getEntityRepository} from "./repository/EntityRepository"
 import {PowerType} from "../shared/model/PowerUpModel"
@@ -19,16 +18,6 @@ export interface GameEvent {
 
 let running = false
 let updated = 0
-let seed: string = v4()
-
-const uuid_seed = () => seed
-
-const generateSeed = () => {
-	seed = v4()
-	console.log("Seed generated: ", uuid_seed())
-}
-
-export const generate_uuid = () => v5(Date.now().toString(), uuid_seed())
 
 export const getWorld = (): WorldLoader => useWorld()
 
@@ -249,7 +238,6 @@ const loop = (onTick: TickListener) => {
 
 export const startGame = (onTick: TickListener) => {
 	if (!running) {
-		generateSeed()
 		running = true
 		console.log("Started game loop")
 		updated = Date.now()
@@ -261,7 +249,6 @@ const stopGame = () => {
 	console.log("Stopped game loop")
 	running = false
 	getWorld().clearPowerUps()
-	generateSeed()
 }
 export const throwItem = (uuid: string, now: number) => {
 	const player = getPlayerRepository().getById(uuid)
