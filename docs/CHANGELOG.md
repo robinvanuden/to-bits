@@ -1,10 +1,10 @@
 # To-Bits ChangeLog
 
-## 0.8
+## To be revisited
 
-The environment update. More coming soon!
+Planned earlier as "the environment update". Future development still needs to be decided.
 
-### Added
+### Ideas
 
 - [ ] Dashing movement for player by double-pressing a direction
 - [ ] Double jumps
@@ -19,11 +19,46 @@ The environment update. More coming soon!
     - [ ] Crystals
     - [ ] Lava
 - [ ] Player can stoop when holding down
+- [ ] Added lobbies instead of a fixed world.
 
-### Changed
+### Possible changes
 
 - [ ] ~~Moved player-items to their own repository.~~
 - [ ] Moved the world to the lobby
+
+## 0.8
+
+The restructuring update.
+
+### Added
+
+- [x] Teleporting to another spot on the map with E
+- [x] Selecting items with 1, 2 and 3
+- [x] A pixel font for the HUD
+- [x] A small test map, and `WORLD` to choose a map
+- [x] Type checks and tests
+
+### Changed
+
+- [x] New damage values for the arrow, boomerang and fireball
+- [x] All items are equally likely to spawn
+- [x] Movement updates are only sent for players that moved
+- [x] Every item is defined in one place
+- [x] The code is split into client, server and shared
+- [x] Vite replaces Parcel
+- [x] Docker uses Node 22
+
+### Fixed
+
+- [x] The server crashed when a ninth player joined
+- [x] Refreshing the game gave an error every other time
+- [x] Items spawned on every tick in Docker
+- [x] Visitors arriving at the same moment got the same id
+- [x] Blurry and misplaced pixels
+
+### Removed
+
+- [x] The death messages on screen
 
 ## 0.7
 
@@ -35,17 +70,16 @@ The HUD update!
     - [x] The players name
     - [x] Inventory items
 - [ ] Backend event separation
-    - [ ] Events for joining or disconnecting players.
+    - [x] Events for joining or disconnecting players.
     - [ ] Events for projectiles
     - [ ] Events for player movement
-- [ ] Event messages on screen (join, death, etc)
-- [ ] Added lobbies instead of a fixed world.
+- [x] Event messages on screen (join, death, etc)
 
 ### Changed
 
 - [x] Player color picking now checks existing player colors
     - Before some players had the same color which could be confusing
-- [ ] Update only the movement of players but not all the player data.
+- [x] Update only the movement of players but not all the player data.
 - [ ] Update only tiles that are affected to change, not the entire map layer
 - [ ] Events are more separated. Only push small updates
     - Players join/leave

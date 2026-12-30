@@ -1,6 +1,6 @@
 # To Bits
 
-Welcome to the adrenaline-fueled world of "To Bits", a dynamic 2D-platform game built
+Welcome to the adrenaline-fuelled world of "To Bits", a dynamic 2D-platform game built
 with the powerful Express.js framework! Prepare yourself for an intense multiplayer experience where
 players collide in a pixelated battleground, armed with an array of randomly spawned weapons. In
 this fast-paced competition, only the swift and strategic will emerge victorious.
@@ -46,9 +46,24 @@ ready to embark on a quest for supremacy where only the most skilled and strateg
 emerge victorious. Sharpen your skills, embrace the chaos, and may the best warrior triumph in the
 ToBits!
 
+## Development
+
+Run these commands in `app`. The game runs on port 80, set `PORT` to change it.
+
+```shell
+npm install
+npm run dev    # Server and client, both reload on changes
+npm run check  # Type check, lint and tests, also part of the Docker build
+```
+
+Set `WORLD` to play on another map from `app/server/map`, for example `WORLD=world_test npm run dev`.
+
+## Disclaimer
+
+The features of this game are still in development. Some assets may not be fully optimized (yet).
+
 ## Special thanks to
 
-### Fonts
+### Map Editor
 
-[Goodbye Despair](https://www.dafont.com/goodbye-despair.font)
-by [UkiyoMoji Fonts](https://www.dafont.com/japanyoshi.d5804)
+[Tiled](https://www.mapeditor.org/)
