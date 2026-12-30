@@ -6,6 +6,7 @@ import Player from "../entities/entity/Player"
 import TileSetLoader from "./TileSetLoader"
 import LayerLoader from "./LayerLoader"
 import Projectile from "../entities/Projectile"
+import {WORLD} from "../constants"
 
 export default class WorldLoader {
 
@@ -30,7 +31,7 @@ export default class WorldLoader {
 	public decor = () => this._decor
 
 	constructor(name: string) {
-		this.isDev = (process.env?.NODE_ENV || "development") === "development"
+		this.isDev = process.env.NODE_ENV === "development"
 		this.world = this.loadJsonMap(name + ".json")
 		for (const set of this.world.tilesets) {
 			this.sets.push(new TileSetLoader(set.source, set.firstgid))
@@ -112,6 +113,6 @@ export default class WorldLoader {
 	isEntityInVoid = (entity: Projectile): boolean => (entity.y + entity.height) > (this.world.height * this.world.tileheight)
 }
 
-let world1: WorldLoader | undefined = undefined
+let world: WorldLoader | undefined = undefined
 
-export const useWorld1 = () => world1 ? world1 : (world1 = new WorldLoader("world_test"))
+export const useWorld = () => world ? world : (world = new WorldLoader(WORLD))

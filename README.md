@@ -46,6 +46,18 @@ ready to embark on a quest for supremacy where only the most skilled and strateg
 emerge victorious. Sharpen your skills, embrace the chaos, and may the best warrior triumph in the
 ToBits!
 
+## Development
+
+Run these commands in `app`. The server listens on port 80, set `PORT` to change it.
+
+```shell
+npm install
+npm run dev    # Server and client, both reload on changes
+npm run check  # Type check, lint and tests, also used by the CI and the Docker build
+```
+
+Set `WORLD` to play on another map from `app/src/map`, for example `WORLD=world_test npm run dev`.
+
 ## Disclaimer
 
 The features of this game are still in development. Some assets may not be fully optimized (yet).
