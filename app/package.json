@@ -24,10 +24,13 @@
     "check": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "express": "^5.1.0",
     "sharp": "^0.34.5",
     "socket.io": "^4.8.1",
     "socket.io-client": "^4.8.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
     "unique-names-generator": "^4.7.1",
     "uuid": "^13.0.0"
   },
@@ -40,12 +43,9 @@
     "@types/uuid": "^11.0.0",
     "@typescript-eslint/eslint-plugin": "^8.46.3",
     "@typescript-eslint/parser": "^8.46.3",
-    "cookie-parser": "^1.4.7",
     "eslint": "^9.39.1",
     "globals": "^16.5.0",
     "nodemon": "^3.1.10",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
