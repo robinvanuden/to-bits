@@ -5,12 +5,12 @@ import {startSocketServer} from "./socket/PlayerSocket"
 import ImageController from "./controller/ImageController"
 import CharController from "./controller/CharController"
 import TextureController from "./controller/TextureController"
-import {generate_uuid, getNow} from "./game"
+import {generate_uuid} from "./game"
 import {getPlayerRepository} from "./repository/PlayerRepository"
 import {COOKIE_PLAYER_ID, VERSION} from "./constants"
 import {serveClient} from "./pages"
 
-const VERSION_CODE: number = getNow()
+const VERSION_CODE: number = Date.now()
 const PORT: number = Number.parseInt(process.env?.PORT ?? "80")
 
 function setUuidCookie(res: Response, uuid: string) {

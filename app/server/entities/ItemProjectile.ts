@@ -20,9 +20,10 @@ export default abstract class ItemProjectile extends Projectile {
 		height: number,
 		gravity: number,
 		damage: number,
-		speed: number
+		speed: number,
+		now: number
 	) {
-		super(player, width, height, gravity, damage)
+		super(player, width, height, gravity, damage, now)
 		const radians = (player.look.r ? 0 : 180 * Math.PI) / 180
 
 		this._speed = speed
@@ -30,7 +31,7 @@ export default abstract class ItemProjectile extends Projectile {
 		this.vy = speed * Math.sin(radians)
 	}
 
-	loopPlayer(_: Player) {
+	loopPlayer(_player: Player, _now: number) {
 		if (!this._hasLeftPlayer && !this.collidesWith(this.player)) {
 			this._hasLeftPlayer = true
 		}

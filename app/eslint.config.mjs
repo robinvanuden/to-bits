@@ -46,4 +46,28 @@ export default [
 			}],
 		},
 	},
+	// Imports only go one way: socket -> game -> repository, world and entities
+	{
+		files: ["server/{entities,repository,world}/**/*.ts"],
+		ignores: ["**/*.test.ts"],
+		rules: {
+			"no-restricted-imports": ["error", {
+				patterns: [{
+					group: ["**/game", "**/socket/*"],
+					message: "Pass what you need as a parameter instead, this import would create a cycle.",
+				}],
+			}],
+		},
+	},
+	{
+		files: ["server/game.ts"],
+		rules: {
+			"no-restricted-imports": ["error", {
+				patterns: [{
+					group: ["**/socket/*"],
+					message: "Return a GameEvent instead, the socket layer sends it.",
+				}],
+			}],
+		},
+	},
 ]

@@ -21,13 +21,14 @@ export default abstract class Projectile extends Entity {
 		width: number,
 		height: number,
 		gravity: number,
-		damage: number
+		damage: number,
+		now: number
 	) {
 		super(player.x + player.width * .5, player.y, width, height)
 		this.player = player
 		this.damage = damage
 		this.gravity = gravity
-		this.timeSpawned = this.getNow()
+		this.timeSpawned = now
 	}
 
 	public isWalkingOn = (tile: MapTile): boolean =>
@@ -37,14 +38,14 @@ export default abstract class Projectile extends Entity {
 
 	protected isOwner = (p: Player) => this.player.equals(p)
 
-	protected hasLifetime = (milliseconds: number) => this.isBeforeNow(this.timeSpawned + milliseconds)
+	protected hasLifetime = (milliseconds: number, now: number) => this.timeSpawned + milliseconds < now
 
-	public loop(): void {
+	public loop(_now: number): void {
 	}
 
-	public abstract loopPlayer(player: Player): void
+	public abstract loopPlayer(player: Player, now: number): void
 
-	public loopGravity(delta: number) {
+	public loopGravity(delta: number, _now: number) {
 		this.vy += this.gravity * delta
 		this.x += this.vx
 		this.y += this.vy
@@ -54,7 +55,7 @@ export default abstract class Projectile extends Entity {
 		this.timeRemove = -1000
 	}
 
-	public isOverdue = () => this.hasLifetime(this.timeRemove)
+	public isOverdue = (now: number) => this.hasLifetime(this.timeRemove, now)
 
 	public toModel = (e: ExplosionModel | undefined = undefined): ProjectileModel => ({
 		id: this.id,

@@ -11,17 +11,17 @@ export const ARROW_DAMAGE = 40
 
 export default class Arrow extends ItemProjectile {
 
-	constructor(player: Player) {
-		super(player, ARROW_WIDTH, ARROW_HEIGHT, ARROW_GRAVITY, ARROW_DAMAGE, ARROW_SPEED)
+	constructor(player: Player, now: number) {
+		super(player, ARROW_WIDTH, ARROW_HEIGHT, ARROW_GRAVITY, ARROW_DAMAGE, ARROW_SPEED, now)
 	}
 
-	public loopPlayer(player: Player): void {
-		super.loopPlayer(player)
+	public loopPlayer(player: Player, now: number): void {
+		super.loopPlayer(player, now)
 		if (!this.hasLeftPlayer) {
 			return
 		}
 		if (this.collidesWith(player)) {
-			player.damage(this.damage, DamageCause.ITEM, {projectile: this})
+			player.damage(this.damage, DamageCause.ITEM, now, {projectile: this})
 			this.remove()
 			return
 		}

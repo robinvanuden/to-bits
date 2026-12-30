@@ -25,3 +25,7 @@ app
 ```
 
 The client and server never import from each other, only from `shared`.
+
+Imports in the server go one way: `socket` uses `game`, and `game` uses `repository`, `world` and `entities`. ESLint
+guards this. The game doesn't send anything itself, `tick` returns what happened and `socket` sends it. It doesn't read
+the clock either: the current time is a parameter, so tests can pick any moment.

@@ -15,8 +15,8 @@ export default class Bomb extends Projectile {
 	public timeExploded: number = 0
 	private explosion: Entity | undefined = undefined
 
-	constructor(player: Player) {
-		super(player, 11, 12, BOMB_GRAVITY, BOMB_DAMAGE)
+	constructor(player: Player, now: number) {
+		super(player, 11, 12, BOMB_GRAVITY, BOMB_DAMAGE, now)
 
 		this.timeExploded = 2000
 		this.timeRemove = 2500
@@ -28,7 +28,7 @@ export default class Bomb extends Projectile {
 
 	public isInOtherExplosion = (other: Bomb): boolean => other.explosion?.collidesWith(this) || false
 
-	public explode = () => {
+	public explode = (now: number) => {
 		if (this.explosion) {
 			return
 		}
@@ -39,23 +39,23 @@ export default class Bomb extends Projectile {
 			BOMB_EXPLOSION_SIZE
 		)
 		this.vx = this.vy = this.gravity = 0
-		const new_start = Math.round(this.getNow() - this.timeSpawned)
+		const new_start = Math.round(now - this.timeSpawned)
 		this.timeExploded = new_start
 		this.timeRemove = new_start + 500
 	}
 
-	public loop = (): void => {
-		if (this.hasLifetime(this.timeExploded)) {
-			this.explode()
+	public loop = (now: number): void => {
+		if (this.hasLifetime(this.timeExploded, now)) {
+			this.explode(now)
 		}
 	}
 
-	public loopPlayer = (player: Player): void => {
+	public loopPlayer = (player: Player, now: number): void => {
 		if (this.explosion && this.isExplosionHit(player)) {
-			player.damage(this.damage, DamageCause.ITEM, {projectile: this})
+			player.damage(this.damage, DamageCause.ITEM, now, {projectile: this})
 		} else if (!this.isOwner(player) && this.collidesWith(player)) {
-			player.damage(this.damage, DamageCause.ITEM, {projectile: this})
-			this.explode()
+			player.damage(this.damage, DamageCause.ITEM, now, {projectile: this})
+			this.explode(now)
 		}
 	}
 
