@@ -20,6 +20,10 @@ Up to 0.8.0, a version also covers the patches before it: 0.7.4 describes everyt
 - Node 26 (LTS) instead of 22, locally and in Docker
 - The Docker image is much smaller and no longer runs as root
 
+### Security
+
+- Updated packages with known security issues, including `sharp` to 0.35
+
 ## [0.8.0] - 2026-12-30
 
 The restructuring update.
