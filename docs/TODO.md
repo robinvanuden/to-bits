@@ -5,7 +5,7 @@
 - [x]  If some disconnects and dies. Don't respawn them until they reconnect.
 - [x]  Reduce loops in check logic
     - [x]  Move logic in separate files
-- [x]  Fix boomerang angels (do math)
+- [x]  Fix boomerang angles (do math)
 - [ ]  More items
     - [x]  Sword
     - [x]  Bombs
@@ -21,8 +21,10 @@
 - [ ]  Night mode / blindness
 - [ ]  Map objects for navigating
     - [ ]  Add portals with unique colors
+        - [x]  Teleport to a random portal
+        - [ ]  Unique colors
     - [ ]  Ladders
-    - [ ]  Canon
+    - [ ]  Cannon
 - [ ]  Reduce message size to front end
 - [ ]  Sprite manager / Character
 - [x]  Sprite creator with tint.
@@ -32,18 +34,16 @@
     - Coin = 1 point
     - Kill = 10 points
     - Death = -1 point
-- [ ]  Disconnect & kill messages.
-- [ ] Lobby system (Not just join to play)
+- [ ]  Disconnect & kill messages (added in 0.7, removed in 0.8).
 
 ## Ideas
 
 - [ ]  Coins to buy stuff with
-- [ ]  Double jump
-- [ ]  Canon to shoot you across the map
+- [ ]  Cannon to shoot you across the map
 - [ ]  Meteor crash random on the map
 - [ ]  Items to change gravity and speed
 - [ ]  Leaderboard
-- [ ]  Generate sprites for player_id based on type and color
+- [x]  Generate sprites for player_id based on type and color
 - [ ]  Add a castle (stone blocks)
 - [ ]  Teams (pirates vs knights)
 - [ ]  Random objects that spawn on the map

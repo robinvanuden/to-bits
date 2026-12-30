@@ -9,34 +9,32 @@ this fast-paced competition, only the swift and strategic will emerge victorious
 
 **Gameplay Overview:**
 ToBits sets the stage for an exhilarating battle where players engage in a relentless
-fight for supremacy. As you navigate through the vibrant and ever-changing platform environment, be
-on the lookout for weapons that materialize at unpredictable locations. From laser guns to energy
-swords, each weapon offers a unique advantage, transforming the battlefield into a chaotic arena of
-skill and strategy.
+fight for supremacy. As you navigate through the vibrant platform environment, be on the lookout for
+weapons that materialize at unpredictable locations. From bows and boomerangs to bombs, fireballs
+and swords, each weapon offers a unique advantage, transforming the battlefield into a chaotic arena
+of skill and strategy.
 
 **Multiplayer Mayhem:**
-Connect with players from around the globe and dive into the heart of multiplayer mayhem. Form
-alliances or go solo as you traverse the platform landscape, leaping between obstacles and evading
-incoming attacks. With real-time interactions and seamless communication, every match becomes an
-opportunity to showcase your prowess in combat.
+Connect with other players and dive into the heart of multiplayer mayhem. It's everyone for
+themselves as you traverse the platform landscape, leaping between obstacles and evading incoming
+attacks. With real-time interactions, every encounter becomes an opportunity to showcase your
+prowess in combat.
 
 **Random Weapon Spawns:**
 Adaptability is key in ToBits. Weapons materialize randomly across the map, adding an
-element of unpredictability to each skirmish. Will you secure that powerful rocket launcher, or will
-you rely on your agility and close-quarter combat skills? The choice is yours, and the battlefield
+element of unpredictability to each skirmish. You can only carry one at a time. Will you secure that
+powerful bomb, or will you rely on your agility and fists? The choice is yours, and the battlefield
 is your canvas.
 
-**Race Against Time:**
-The clock is ticking, and victory goes to the player_id with the highest kill count when time
-expires.
-Keep an eye on the countdown timer as you engage in intense firefights, strategize with your chosen
-weapons, and outsmart your opponents. It's not just about surviving; it's about dominating the arena
-within the allotted time frame.
+**Non-stop Action:**
+The battle never ends: there is no timer or score (yet), and you can join at any moment. Keep an eye
+on your health as you strategize with your chosen weapon and outsmart your opponents. If you die,
+you lose your weapon and return to the arena after five seconds.
 
 **Stunning 2D Graphics:**
 Immerse yourself in the visually striking world of ToBits. The game boasts vibrant
 pixel art, creating a visually appealing and nostalgic atmosphere. Each platform, weapon, and
-character is meticulously crafted to enhance your gaming experience, making every match a feast for
+character is meticulously crafted to enhance your gaming experience, making every battle a feast for
 the eyes.
 
 **Conclusion:**

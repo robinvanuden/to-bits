@@ -33,7 +33,6 @@ The restructuring update.
 ### Added
 
 - [x] Teleporting to another spot on the map with E
-- [x] Selecting items with 1, 2 and 3
 - [x] A pixel font for the HUD
 - [x] A small test map, and `WORLD` to choose a map
 - [x] Type checks and tests
@@ -42,7 +41,7 @@ The restructuring update.
 
 - [x] New damage values for the arrow, boomerang and fireball
 - [x] All items are equally likely to spawn
-- [x] Movement updates are only sent for players that moved
+- [x] Players carry one item at a time instead of three
 - [x] Every item is defined in one place
 - [x] The code is split into client, server and shared
 - [x] Vite replaces Parcel
@@ -58,7 +57,7 @@ The restructuring update.
 
 ### Removed
 
-- [x] The death messages on screen
+- [x] The messages on screen (join, leave and death)
 
 ## 0.7
 
@@ -69,10 +68,10 @@ The HUD update!
 - [x] Interface elements for the player.
     - [x] The players name
     - [x] Inventory items
-- [ ] Backend event separation
+- [x] Backend event separation
     - [x] Events for joining or disconnecting players.
-    - [ ] Events for projectiles
-    - [ ] Events for player movement
+    - [x] Events for projectiles
+    - [x] Events for player movement
 - [x] Event messages on screen (join, death, etc)
 
 ### Changed
@@ -200,7 +199,7 @@ The Map update.
 
 - [x] Fixed losing the cookie ID after refreshing
     - This results in permanent Conflict error or duplicate characters.
-- [ ] Fixed letting the character moonwalk when pushing 2 directions at once.
+- [x] Fixed letting the character moonwalk when pushing 2 directions at once.
 
 ## 0.3
 

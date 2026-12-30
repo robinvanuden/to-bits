@@ -5,14 +5,15 @@ app
 ---/client            Runs in the browser, built by Vite
 ------main.html       The game
 ------nope.html       Shown when a visitor has an invalid cookie
+------/css            Styling of both pages
 ------/public         Files that are served as they are, like images
 ------/src
 ---/server            Runs the game, the browser only sends input
 ------index.ts        Starts the server
 ------pages.ts        Serves the client, through Vite in development
 ------game.ts         Game loop
-------/assets         Images for the characters and tiles
-------/controller     Routes for generated images
+------/assets         Images for the characters, tiles and letters
+------/controller     Routes for the page, tile sets and generated images
 ------/entities       Players, items and projectiles
 ------/map            Worlds and tile sets made with Tiled
 ------/repository     Players and entities that are in the game
@@ -28,8 +29,9 @@ app
 The client and server never import from each other, only from `shared`.
 
 Imports in the server go one way: `socket` uses `game`, and `game` uses `repository`, `world` and `entities`. ESLint
-guards this. The game doesn't send anything itself, `tick` returns what happened and `socket` sends it. It doesn't read
-the clock either: the current time is a parameter, so tests can pick any moment.
+guards this. The game doesn't send anything itself, `tick` returns what happened and `socket` sends
+it. `tick` doesn't
+read the clock either: the current time is a parameter, so tests can pick any moment.
 
 ## Adding an item
 
