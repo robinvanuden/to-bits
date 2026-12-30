@@ -31,8 +31,8 @@ export default class PowerUp {
 	public static toString = (type: PowerType) => PowerType[type].toString()
 
 	private static randomType = (): PowerType => {
-		const index = Object.keys(PowerType).map(Number).filter(Number.isInteger)
-		return Math.round(Math.random() * (index.length - 1)) as PowerType
+		const types = Object.keys(PowerType).map(Number).filter(Number.isInteger)
+		return Math.floor(Math.random() * types.length) as PowerType
 	}
 
 	public static random = () => new PowerUp(PowerUp.randomType())
