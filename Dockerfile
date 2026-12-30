@@ -10,8 +10,10 @@ RUN npm install
 
 COPY app .
 
-RUN npm run test
+RUN npm run check
 
 RUN npm run build
+
+ENV NODE_ENV=production
 
 CMD ["npm", "run", "start"]

@@ -2,11 +2,6 @@ import {TileLayerModel} from "./model/TileModel"
 import PlayerModel, {PlayerUpdateModel} from "./model/PlayerModel"
 import EntityModel from "./model/EntityModel"
 
-interface Message {
-	value: string,
-	timestamp: number
-}
-
 export default class Data {
 
 	private ID: string = ""

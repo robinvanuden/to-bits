@@ -5,8 +5,8 @@ import {PowerType} from "./model/PowerUpModel"
 
 export default class Map {
 
-	cx: number
-	cy: number
+	cx = 0
+	cy = 0
 	images: Images
 	data: Data
 	canvas: Canvas
@@ -186,9 +186,8 @@ export default class Map {
 				player_w,
 				player_h
 			)
-			if (player.pu[player.ps]) {
-				const power = player.pu[player.ps]
-
+			const power = player.pu[player.ps]
+			if (power) {
 				let ix = 0, iy = 0
 
 				ix = 0

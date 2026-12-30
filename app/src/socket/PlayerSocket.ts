@@ -100,7 +100,7 @@ export const broadcastPlayerAdd = (player: Player) => {
 }
 
 export const broadcastPlayerRemove = (player: Player) => {
-	io?.emit("playerRemove", player.uid)
+	io?.emit("playerRemove", player.id)
 }
 
 const onAction = (uuid: string) => throwItem(uuid)

@@ -1,6 +1,6 @@
 export default class Images {
 
-	images = {}
+	images: Record<string, HTMLImageElement> = {}
 	host: URL
 
 	constructor(host: URL) {
@@ -29,8 +29,9 @@ export default class Images {
 	// TODO: Generate text on the client side
 
 	loadImage = (file_path: string): HTMLImageElement => {
-		if (this.images[file_path]) {
-			return this.images[file_path]
+		const loaded = this.images[file_path]
+		if (loaded) {
+			return loaded
 		}
 		const image = new Image()
 		image.src = file_path

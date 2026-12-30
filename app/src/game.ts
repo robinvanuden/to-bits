@@ -1,6 +1,6 @@
 import {getPlayerRepository} from "./repository/PlayerRepository"
 import {v4, v5} from "uuid"
-import WorldLoader, {useWorld1} from "./world/WorldLoader"
+import WorldLoader, {useWorld} from "./world/WorldLoader"
 import {getEntityRepository} from "./repository/EntityRepository"
 import {PowerType} from "./entities/PowerUp"
 import {TICK_SPEED} from "./constants"
@@ -27,7 +27,7 @@ const generateSeed = () => {
 
 export const generate_uuid = () => v5(getNow().toString(), uuid_seed())
 
-export const getWorld = (): WorldLoader => useWorld1()
+export const getWorld = (): WorldLoader => useWorld()
 
 export const addPlayer = (uuid: string, socket_id: string): Player | null => {
 	const continue_player = getPlayerRepository().getConnected(uuid)
