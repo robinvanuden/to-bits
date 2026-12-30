@@ -53,7 +53,7 @@ Run these commands in `app`. The game runs on port 80, set `PORT` to change it.
 ```shell
 npm install
 npm run dev    # Server and client, both reload on changes
-npm run check  # Type check, lint and tests, also used by the CI and the Docker build
+npm run check  # Type check, lint and tests, also part of the Docker build
 ```
 
 Set `WORLD` to play on another map from `app/server/map`, for example `WORLD=world_test npm run dev`.
