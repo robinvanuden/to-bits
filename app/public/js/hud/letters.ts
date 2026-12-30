@@ -4,6 +4,15 @@ img.onload = () => {
 	console.log("Letters loaded")
 }
 
+interface LetterMeta {
+	x: number
+	width: number
+	height: number
+	sx: number
+	sy: number
+	letter: string
+}
+
 export default class Letters {
 
 	characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.:!"
@@ -11,7 +20,7 @@ export default class Letters {
 	height = 0
 	x = 0
 	y = 0
-	meta = []
+	meta: LetterMeta[] = []
 
 	constructor(word: string) {
 		let x = 0

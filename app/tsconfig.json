@@ -3,8 +3,7 @@
     "files": true
   },
   "files": [
-    "src/index.ts",
-    "types/globals.d.ts"
+    "src/index.ts"
   ],
   "include": [
     "src/**/*.ts",

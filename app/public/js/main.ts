@@ -63,7 +63,7 @@ import {TileLayerModel} from "./model/TileModel"
 	})
 
 	socket.on("connect", () => {
-		data.setID(socket.id)
+		data.setID(socket.id ?? "")
 		updateFavicon()
 	})
 
