@@ -4,7 +4,7 @@
 app
 ---/client            Runs in the browser, built by Vite
 ------main.html       The game
-------nope.html       Shown when a visitor can't join
+------nope.html       Shown when a visitor has an invalid cookie
 ------/public         Files that are served as they are, like images
 ------/src
 ---/server            Runs the game, the browser only sends input
