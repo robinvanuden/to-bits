@@ -46,6 +46,8 @@ ToBits!
 
 ## Development
 
+The game needs Node 26, the current LTS. With nvm, run `nvm install` once and `nvm use` after that.
+
 Run these commands in `app`. The game runs on port 80, set `PORT` to change it.
 
 ```shell
