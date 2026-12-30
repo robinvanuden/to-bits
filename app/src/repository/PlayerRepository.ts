@@ -2,7 +2,7 @@ import Player from "../entities/entity/Player"
 import MapTile from "../world/MapTile"
 import {names, uniqueNamesGenerator} from "unique-names-generator"
 
-const AVAILABLE_COLORS = [
+const AVAILABLE_COLORS: [string, ...string[]] = [
 	"hsl(0, 74%, 58%)",
 	"hsl(10, 74%, 58%)",
 	"hsl(20, 74%, 58%)",
@@ -42,42 +42,27 @@ const AVAILABLE_COLORS = [
 	"hsl(360, 74%, 58%)",
 ]
 
+// Every number has its own mask image in assets/character
+const AVAILABLE_MASKS: [number, ...number[]] = [1, 2, 3, 4, 5, 6, 7, 8]
+
 const getRandomName = () => uniqueNamesGenerator({
 	length: 1,
 	dictionaries: [names],
 	style: "lowerCase"
 })
 
-// const randomColor = () => `hsl(${Math.round(360 * Math.random())}, 74%, 58%)`
-
-const getRandomColor = () => {
-	const index = Math.round(Math.random() * (AVAILABLE_COLORS.length - 1))
-	return AVAILABLE_COLORS[index] || AVAILABLE_COLORS[0] || ""
+// Picks an option that is not taken yet, or reuses one when they are all taken
+const pickAvailable = <T>(options: [T, ...T[]], taken: T[]): T => {
+	const free = options.filter(o => !taken.includes(o))
+	const pool = free.length > 0 ? free : options
+	return pool[Math.floor(Math.random() * pool.length)] ?? options[0]
 }
-
-const getRandomMask = () => Math.round(Math.random() * 7) + 1
 
 export default class PlayerRepository {
 
-	private randomColor = (): string => {
-		const color = getRandomColor()
-		for (const player of this.players) {
-			if (player.color === color) {
-				return this.randomColor()
-			}
-		}
-		return color
-	}
+	private randomColor = (): string => pickAvailable(AVAILABLE_COLORS, this.players.map(p => p.color))
 
-	private randomMask = (): number => {
-		const mask = getRandomMask()
-		for (const player of this.players) {
-			if (player.mask === mask) {
-				return this.randomMask()
-			}
-		}
-		return mask
-	}
+	private randomMask = (): number => pickAvailable(AVAILABLE_MASKS, this.players.map(p => p.mask))
 
 	private randomName = (): string => {
 		const name = getRandomName()
