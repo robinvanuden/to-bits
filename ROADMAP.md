@@ -4,7 +4,7 @@ Where To Bits could go next. The order is a plan, not a promise. Small tasks are
 in [TODO.md](TODO.md), finished work is
 in [CHANGELOG.md](CHANGELOG.md).
 
-## 0.9: The environment update
+## The environment update
 
 A map that's alive, and sometimes out to get you.
 
@@ -19,7 +19,7 @@ A map that's alive, and sometimes out to get you.
 - Rickety bridges that break when you stand on them too long
 - Mushrooms to bounce on
 
-## 0.10: The movement update
+## The movement update
 
 More ways to get to someone, or away from them.
 
@@ -28,7 +28,7 @@ More ways to get to someone, or away from them.
 - Feather helicopter: spin the feather on your helmet to float down
 - Duck by holding down, so arrows fly over you
 
-## 0.11: The arsenal update
+## The arsenal update
 
 More to pick up, and more to be afraid of.
 
@@ -48,7 +48,7 @@ More to pick up, and more to be afraid of.
 - Meteors that crash on a random spot
 - Knights that literally fall to bits when they die
 
-## 0.12: The match update
+## The match update
 
 Something to win.
 
@@ -59,7 +59,7 @@ Something to win.
 - Teams: pirates vs knights
 - Crown mode: whoever wears the crown earns points, and everyone else wants it
 
-## 0.13: The lobby update
+## The lobby update
 
 Play with who you want, where you want.
 
@@ -71,5 +71,3 @@ Play with who you want, where you want.
 
 - Sound effects
 - Playing with a controller
-
-## Dropped
