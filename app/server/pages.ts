@@ -2,7 +2,7 @@ import express, {Express, Response} from "express"
 import {readFile} from "fs/promises"
 import path from "path"
 
-type SendPage = (res: Response, page: "main.html" | "nope.html") => Promise<void>
+export type SendPage = (res: Response, page: "main.html" | "nope.html") => Promise<void>
 
 const SOURCE = path.resolve(__dirname, "../client")
 const BUILD = path.resolve(__dirname, "../dist")

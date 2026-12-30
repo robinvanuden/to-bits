@@ -1,7 +1,8 @@
 import Images from "./images"
 import Data from "./data"
 import Canvas from "./canvas"
-import {PowerType} from "../../shared/model/PowerUpModel"
+import {ITEMS} from "../../shared/items"
+import {PROJECTILE_FRAMES} from "./projectiles"
 
 export default class Map {
 
@@ -31,80 +32,28 @@ export default class Map {
 
 		this.ctx.lineWidth = this.canvas.size(8)
 		for (const entity of this.data.entities()) {
-			switch (entity.t) {
-			case "ARROW":
-				this.ctx.drawImage(
-					this.images.loadImage("/img/arrow.png"),
-					entity.vx <= 0 ? entity.w + 2 : 1,
-					6,
-					entity.w,
-					entity.h,
-					this.canvas.size(entity.x) - this.cx,
-					this.canvas.size(entity.y) - this.cy,
-					this.canvas.size(entity.w),
-					this.canvas.size(entity.h)
+			if (entity.e) {
+				this.ctx.fillStyle = "#FFF"
+				this.ctx.fillRect(
+					this.canvas.size(entity.e.x) - this.cx,
+					this.canvas.size(entity.e.y) - this.cy,
+					this.canvas.size(entity.e.w),
+					this.canvas.size(entity.e.h)
 				)
-				break
-			case "BOMB":
-				if (entity.e) {
-					this.ctx.fillStyle = "#FFF"
-					this.ctx.fillRect(
-						this.canvas.size(entity.e.x) - this.cx,
-						this.canvas.size(entity.e.y) - this.cy,
-						this.canvas.size(entity.e.w),
-						this.canvas.size(entity.e.h)
-					)
-				} else {
-					const passed_millis = Math.round((Date.now() - entity.s))
-					const passed = Math.round((passed_millis) / 150)
-					const FRAME_NEUTRAL = 3
-					const FRAME_PRIMED = 3 + 16
-					const FRAME_PRIMED2 = 3 + 32
-					const frame = passed_millis <= 1000 ? FRAME_NEUTRAL : (passed % 2) === 0 ? FRAME_PRIMED2 : FRAME_PRIMED
-					this.ctx.drawImage(
-						this.images.loadImage("/img/bomb.png"),
-						frame,
-						2,
-						entity.w,
-						entity.h,
-						this.canvas.size(entity.x) - this.cx,
-						this.canvas.size(entity.y) - this.cy,
-						this.canvas.size(entity.w),
-						this.canvas.size(entity.h)
-					)
-
-				}
-				break
-			case "BOOMERANG":
-				this.ctx.drawImage(
-					this.images.loadImage("/img/boomerang.png"),
-					4 + (Math.round(Math.round(Date.now() - entity.s) / 100) % 4 * 16),
-					4,
-					entity.w,
-					entity.h,
-					this.canvas.size(entity.x) - this.cx,
-					this.canvas.size(entity.y) - this.cy,
-					this.canvas.size(entity.w),
-					this.canvas.size(entity.h)
-				)
-				break
-			case "FIREBALL":
-				this.ctx.drawImage(
-					this.images.loadImage("/img/fireball.png"),
-					4,
-					4,
-					entity.w,
-					entity.h,
-					this.canvas.size(entity.x) - this.cx,
-					this.canvas.size(entity.y) - this.cy,
-					this.canvas.size(entity.w),
-					this.canvas.size(entity.h)
-				)
-				break
-			default:
-				console.log("Unknown entity type", entity.t)
-				break
+				continue
 			}
+			const {image, x, y} = PROJECTILE_FRAMES[entity.t](entity, Date.now())
+			this.ctx.drawImage(
+				this.images.loadImage(image),
+				x,
+				y,
+				entity.w,
+				entity.h,
+				this.canvas.size(entity.x) - this.cx,
+				this.canvas.size(entity.y) - this.cy,
+				this.canvas.size(entity.w),
+				this.canvas.size(entity.h)
+			)
 		}
 		for (const layer of this.data.map()) {
 			for (const tile of layer.ls) {
@@ -187,41 +136,12 @@ export default class Map {
 				player_h
 			)
 			const power = player.pu[player.ps]
-			if (power) {
-				let ix = 0, iy = 0
-
-				ix = 0
-				if (player.l.l) {
-					ix = 19
-				}
-				switch (power.t) {
-				case PowerType.BOMB:
-					iy = 0
-					break
-				case PowerType.SWORD:
-					iy = 16
-					break
-				case PowerType.ARROW:
-					iy = 32
-					break
-				case PowerType.BOOMERANG:
-					iy = 48
-					break
-				case PowerType.FIREBALL:
-					iy = 64
-					break
-				case PowerType.HEALTH:
-					iy = 80
-					break
-				default:
-					ix = -16
-					iy = -16
-					break
-				}
+			const held = power && ITEMS[power.t].held
+			if (held !== undefined) {
 				this.ctx.drawImage(
 					this.images.loadImage("/img/items.png"),
-					ix,
-					iy,
+					player.l.l ? 19 : 0,
+					held * 16,
 					16,
 					16,
 					player_x - this.cx,

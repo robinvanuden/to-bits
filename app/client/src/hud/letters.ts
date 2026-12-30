@@ -15,7 +15,8 @@ interface LetterMeta {
 
 export default class Letters {
 
-	characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.:!"
+	// In the order of letters.png
+	characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890-.:!"
 	width = 0
 	height = 0
 	x = 0

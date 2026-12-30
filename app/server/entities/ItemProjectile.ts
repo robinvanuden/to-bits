@@ -1,5 +1,6 @@
 import Projectile from "./Projectile"
 import Player from "./entity/Player"
+import MapTile from "../world/MapTile"
 
 export default abstract class ItemProjectile extends Projectile {
 
@@ -35,5 +36,9 @@ export default abstract class ItemProjectile extends Projectile {
 		if (!this._hasLeftPlayer && !this.collidesWith(this.player)) {
 			this._hasLeftPlayer = true
 		}
+	}
+
+	loopTerrain(solid: MapTile | undefined, _semi_solid: MapTile | undefined, _now: number) {
+		if (solid) this.remove()
 	}
 }

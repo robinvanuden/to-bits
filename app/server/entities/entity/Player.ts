@@ -2,7 +2,7 @@ import PowerUp from "../PowerUp"
 import MapTile from "../../world/MapTile"
 import {GRAVITY} from "../../constants"
 import PlayerModel, {Direction, PlayerUpdateModel} from "../../../shared/model/PlayerModel"
-import {PowerType} from "../../../shared/model/PowerUpModel"
+import {ITEMS} from "../../../shared/items"
 import {DamageCause} from "../../../shared/model/DamageModel"
 import Entity from "../Entity"
 import HitBox from "./HitBox"
@@ -111,8 +111,9 @@ export default class Player extends Entity {
 		if (!power_up) {
 			return false
 		}
-		if (power_up.type === PowerType.HEALTH) {
-			this.heal(this.healthPointsMax * .25)
+		const {heal} = ITEMS[power_up.type]
+		if (heal) {
+			this.heal(heal)
 			return true
 		}
 		if (this.power_ups.length >= PLAYER_MAX_POWER_UP) {
@@ -208,11 +209,10 @@ export default class Player extends Entity {
 				player.damage(this.hitPoints, DamageCause.PLAYER, now, {player: this})
 				return
 			}
-			switch (power.type) {
-			case PowerType.SWORD:
+			const {damage, projectile} = ITEMS[power.type]
+			if (!projectile) {
 				this.usePowerUp(power)
-				player.damage(this.hitPoints * 1.5, DamageCause.PLAYER, now, {player: this})
-				break
+				player.damage(damage, DamageCause.PLAYER, now, {player: this})
 			}
 		}
 	}

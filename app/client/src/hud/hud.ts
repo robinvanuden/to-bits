@@ -2,7 +2,7 @@ import Data from "../data"
 import Canvas from "../canvas"
 import Images from "../images"
 import Letters from "./letters"
-import {PowerType} from "../../../shared/model/PowerUpModel"
+import {ITEMS} from "../../../shared/items"
 
 export default class Hud {
 	canvas: Canvas
@@ -102,31 +102,10 @@ export default class Hud {
 				this.canvas.size(16),
 				this.canvas.size(16)
 			)
-			if (power) {
-				let imageItem: CanvasImageSource
-				switch (power.t) {
-				case PowerType.ARROW:
-					imageItem = this.images.loadImage("/img/bow.png")
-					break
-				case PowerType.BOOMERANG:
-					imageItem = this.images.loadImage("/img/boomerang.png")
-					break
-				case PowerType.BOMB:
-					imageItem = this.images.loadImage("/img/bomb.png")
-					break
-				case PowerType.FIREBALL:
-					imageItem = this.images.loadImage("/img/fireball.png")
-					break
-				case PowerType.SWORD:
-					imageItem = this.images.loadImage("/img/sword.png")
-					break
-				case PowerType.HEALTH:
-					imageItem = this.images.loadImage("/img/health.png")
-					break
-				}
-
+			const icon = power && ITEMS[power.t].icon
+			if (icon) {
 				this.ctx.drawImage(
-					imageItem,
+					this.images.loadImage(icon),
 					0,
 					0,
 					16,
@@ -136,7 +115,6 @@ export default class Hud {
 					this.canvas.size(16),
 					this.canvas.size(16)
 				)
-
 
 				if (power.u > 1) {
 					const power_uses = new Letters(power.u + "")
