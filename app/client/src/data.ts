@@ -1,0 +1,69 @@
+import {TileLayerModel} from "../../shared/model/TileModel"
+import PlayerModel, {PlayerUpdateModel} from "../../shared/model/PlayerModel"
+import ProjectileModel from "../../shared/model/ProjectileModel"
+
+export default class Data {
+
+	private ID: string = ""
+	private VERSION: string = ""
+	private _map: TileLayerModel[] = []
+	private _players: PlayerModel[] = []
+	private _projectiles: ProjectileModel[] = []
+
+	setID = (id: string) => this.ID = id
+
+	id = () => this.ID
+
+	setVersion = (version: string) => this.VERSION = version
+
+	version = () => this.VERSION
+
+	setMapLayer = (layer: TileLayerModel) => {
+		if (!layer) return
+		this._map = this._map.filter(l => l.n !== layer.n)
+		this._map.push(layer)
+	}
+
+	map = () => this._map
+
+	setPlayers = (models: PlayerModel[]) => {
+		this._players = []
+		this._players.push(...models)
+	}
+
+	updatePlayers = (models: PlayerUpdateModel[]) => {
+		for (const model of models) {
+			for (const player of this._players) {
+				if (player.uid === model.uid) {
+					player.uid = model.uid
+					player.x = model.x
+					player.y = model.y
+					player.vx = model.vx
+					player.vy = model.vy
+					player.hp = model.hp
+					player.hpm = model.hpm
+					player.dmg = model.dmg
+					player.l = model.l
+					player.m = model.m
+					player.pu = model.pu
+					player.ps = model.ps
+				}
+			}
+		}
+	}
+
+	addPlayer = (player: PlayerModel) => {
+		this._players = this._players.filter(p => p.uid !== player.uid)
+		this._players.push(player)
+	}
+
+	removePlayer = (uid: string) => {
+		this._players = this._players.filter(p => p.uid !== uid)
+	}
+
+	players = () => this._players
+
+	setProjectiles = (projectiles: ProjectileModel[]) => this._projectiles = projectiles
+
+	entities = () => this._projectiles
+}

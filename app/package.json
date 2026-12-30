@@ -8,17 +8,15 @@
     "url": "https://www.robinvanuden.com"
   },
   "scripts": {
-    "clean": "rm -r dist && rm -r .parcel-cache || echo 'nope'",
-    "dev:server": "NODE_ENV=development nodemon --watch src -e ts,json src/index.ts",
-    "dev:client": "parcel public/*.html --port=3001",
-    "dev": "npm run dev:server & npm run dev:client",
-    "build": "parcel build public/*.html",
-    "start": "ts-node src/index.ts",
-    "lint": "eslint \"src/**/*.ts\" \"public/**/*.ts\"",
+    "clean": "rm -rf dist",
+    "dev": "NODE_ENV=development nodemon --watch server --watch shared -e ts,json server/index.ts",
+    "build": "vite build client",
+    "start": "ts-node server/index.ts",
+    "lint": "eslint \"{client,server,shared}/**/*.{ts,mts}\"",
     "lint:fix": "npm run lint -- --fix",
     "typecheck": "npm run typecheck:server && npm run typecheck:client",
-    "typecheck:server": "tsc -p tsconfig.json",
-    "typecheck:client": "tsc -p tsconfig.client.json",
+    "typecheck:server": "tsc -p server",
+    "typecheck:client": "tsc -p client",
     "test": "vitest run --silent=passed-only",
     "check": "npm run typecheck && npm run lint && npm run test"
   },
@@ -38,14 +36,13 @@
     "@types/uuid": "^11.0.0",
     "@typescript-eslint/eslint-plugin": "^8.46.3",
     "@typescript-eslint/parser": "^8.46.3",
-    "buffer": "^6.0.3",
     "cookie-parser": "^1.4.7",
     "eslint": "^9.39.1",
     "globals": "^16.5.0",
     "nodemon": "^3.1.10",
-    "parcel": "^2.16.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
