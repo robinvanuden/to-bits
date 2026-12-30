@@ -8,6 +8,7 @@ const loadImage = (name: string) => sharp(path.resolve(__dirname, "../assets/cha
 
 const loadCharacterFeatherTint = async (hsl: string) => loadImage("feather.tint.png")
 	.modulate({lightness: -45})
+	.tint(hsl)
 
 const loadCharacterFeather = async () => loadImage("feather.png")
 
@@ -17,7 +18,7 @@ const loadCharacterLegs = async (type: number) => loadImage("legs" + type + ".pn
 
 const loadCharacterMask = async (type: number) => loadImage("mask" + type + ".png")
 
-const generateCharacter = async (hsl: string, mask_type: number, walk_type: number) => {
+export const generateCharacter = async (hsl: string, mask_type: number, walk_type: number) => {
 	const body = await loadCharacterBody()
 	const feather = await loadCharacterFeather()
 	const feather_tint = await loadCharacterFeatherTint(hsl)
