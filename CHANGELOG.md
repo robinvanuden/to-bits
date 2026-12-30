@@ -18,6 +18,7 @@ Up to 0.8.0, a version also covers the patches before it: 0.7.4 describes everyt
 - The docs moved to the root directory
 - The changelog follows Keep a Changelog
 - Node 26 (LTS) instead of 22, locally and in Docker
+- The Docker image is much smaller and no longer runs as root
 
 ## [0.8.0] - 2026-12-30
 
