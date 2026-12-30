@@ -98,10 +98,6 @@ export default class Player extends Entity {
 		this._moveTime = getNow()
 	}
 
-	get uid(): string {
-		return this.socket_id
-	}
-
 	isAlive = (): boolean => this.timeDied < 0
 
 	hasMoved = (): boolean => this._moveTime + 1000 > getNow()
@@ -109,12 +105,7 @@ export default class Player extends Entity {
 	hasPowerUps = (): boolean => this.power_ups.length > 0
 
 	itemIndex = (index: number) => {
-		this.power_selected = index
-		if (this.power_selected > PLAYER_MAX_POWER_UP) {
-			this.power_selected = PLAYER_MAX_POWER_UP - 1
-		} else if (this.power_selected < 0) {
-			this.power_selected = 0
-		}
+		this.power_selected = Math.min(Math.max(index, 0), PLAYER_MAX_POWER_UP - 1)
 	}
 
 	// +1 checks 1 row of pixels below player_id
